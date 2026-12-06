@@ -1,5 +1,7 @@
 # PassAudit
 
+**Live demo:** https://passaudit-ndgw.onrender.com - try it, no login. Hosted on the Render free tier, so the first click after idle can take up to a minute to wake.
+
 How fast would your password actually fall?
 
 PassAudit is a password hygiene checker with three faces:
