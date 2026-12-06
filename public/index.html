@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassAudit - Password hygiene checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9679;</span>
+      <div>
+        <h1>PassAudit</h1>
+        <p class="tagline">How fast would your password actually fall?</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#check">Check a password</a>
+      <a href="#audit">Team audit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="check" class="panel">
+      <h2>Check a password</h2>
+      <p class="lede">Type a password and see how long it would last against a real cracking rig. Analysis runs on this server, in memory only. Nothing is stored or logged.</p>
+
+      <div class="input-row">
+        <input id="password" type="password" placeholder="Type a password to test" autocomplete="off" autofocus>
+        <button id="toggle-password" type="button" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="meter-wrap" aria-live="polite">
+        <div class="meter-track"><div id="meter" class="meter"></div></div>
+        <div class="meter-labels">
+          <span id="grade">Not evaluated</span>
+          <span id="score"></span>
+        </div>
+      </div>
+
+      <div class="crack-cards" id="crack-cards" hidden>
+        <div class="crack-card">
+          <div class="crack-time" id="crack-offline">-</div>
+          <div class="crack-label">to crack if a database of leaked hashes is attacked offline</div>
+        </div>
+        <div class="crack-card">
+          <div class="crack-time" id="crack-online">-</div>
+          <div class="crack-label">to crack through a rate-limited login page</div>
+        </div>
+      </div>
+
+      <div id="checks" class="checks" hidden>
+        <h3>Checklist</h3>
+        <ul id="check-list"></ul>
+      </div>
+
+      <div id="findings" class="findings" hidden>
+        <h3>What weakens it</h3>
+        <ul id="finding-list"></ul>
+      </div>
+
+      <div id="advice" class="advice" hidden>
+        <h3>What to do</h3>
+        <ul id="advice-list"></ul>
+      </div>
+    </section>
+
+    <section id="audit" class="panel">
+      <h2>Team audit</h2>
+      <p class="lede">Paste a set of passwords (one per line, e.g. from an internal security review) and get an overall hygiene picture plus a plain-English report you can hand to a manager. Passwords are analyzed in memory and never stored; the report masks every entry.</p>
+      <textarea id="batch" rows="6" placeholder="one password per line"></textarea>
+      <div class="audit-controls">
+        <input id="org" type="text" placeholder="Team or company name (optional)">
+        <button id="run-audit" type="button">Run audit</button>
+        <button id="make-report" type="button" disabled>Generate manager report</button>
+      </div>
+      <div id="audit-summary" class="audit-summary" hidden></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>PassAudit never stores, logs or transmits passwords beyond this server. Strength estimates assume an offline attack on a leaked fast hash at 10 billion guesses per second.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
